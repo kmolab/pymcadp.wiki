@@ -40,13 +40,17 @@ pymcadp 網誌: https://kmolab.github.io/pymcadp/blog/
 
 .gitignore 內容為:
 
+<pre>
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
 _FOSSIL_
 .slckout
 .fossil-settings/
+</pre>
 
 而 .fossil-settings/ignore-glob 檔案內容則為:
 
+<pre>
 */.git/*, */__pycache__/*, */*.pyc
+</pre>
