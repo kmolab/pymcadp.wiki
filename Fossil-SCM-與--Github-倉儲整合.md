@@ -29,3 +29,24 @@ pymcadp 網誌: https://mde1a1.kmol.info/pymcadp/doc/trunk/blog/
 pymcadp 投影片: https://kmolab.github.io/pymcadp/
 
 pymcadp 網誌: https://kmolab.github.io/pymcadp/blog/
+
+# 在近端建立可以與 Github 及 Fossil SCM 同步的倉儲
+
+必須分別從 Github 及  Fossil SCM 遠端倉儲 clone 後, 在近端合併.
+
+因為從 Github 倉儲 clone 時, 沒有 Fossil SCM 倉儲的版本資料, 反之亦然.
+
+兩個近端倉儲合而為一時, 才會同時有 .git 與 _FOSSIL_, 且必須再建立 .gitignore 與 .fossil-settings/ignore-glob 等兩端所需的 ignore 設定檔案.
+
+.gitignore 內容為:
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+_FOSSIL_
+.slckout
+.fossil-settings/
+
+而 .fossil-settings/ignore-glob 檔案內容則為:
+
+*/.git/*, */__pycache__/*, */*.pyc
